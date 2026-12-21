@@ -18,11 +18,32 @@ The raw data isn't stored in this repository. You can download it from the [UCI 
 
 Python (pandas) · SQL (PostgreSQL) · Excel · Power BI · Git and GitHub
 
+## Database design
+
+The cleaned data is loaded into a PostgreSQL database with four connected tables:
+
+| Table | Rows | What it holds |
+|---|---|---|
+| `teams` | 78 | one row per support team |
+| `categories` | 52 | one row per type of problem |
+| `tickets` | 24,918 | one row per ticket, with dates, priority, deadline result, and hours to resolve |
+| `ticket_events` | 141,707 | every update to every ticket, from the original event log |
+
+![ER diagram](docs/er_diagram.png)
+
+## How to run it
+
+1. Download the data (see above) into `data/raw/`
+2. `python clean_data.py` turns the event log into one row per ticket
+3. Create a PostgreSQL database called `service_desk`
+4. `python load_database.py` builds the tables from `sql/01_create_tables.sql` and loads the data
+
 ## Plan
 
 - [x] Load the data and check row and ticket counts
-- [ ] Clean the data and build one row per ticket
-- [ ] Design the database and write SQL queries
+- [x] Clean the data and build one row per ticket
+- [x] Design the database and load the data
+- [ ] Write SQL queries to find where and why tickets miss deadlines
 - [ ] Build an Excel model of what delays cost
 - [ ] Build a Power BI dashboard
 - [ ] Build a model that flags tickets likely to miss their deadline
