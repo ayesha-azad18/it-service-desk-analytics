@@ -37,6 +37,22 @@ Before a ticket is resolved, 30% of its time is spent in "Awaiting User Info". T
 
 All queries are in [`sql/02_analysis.sql`](sql/02_analysis.sql).
 
+## Cost model
+
+The Excel model in [`excel/cost_model.xlsx`](excel/cost_model.xlsx) estimates what handoffs and missed deadlines cost, and whether reducing handoffs would pay off. **Ticket counts are real. Dollar amounts are illustrative**, because the dataset has no cost information.
+
+Handoffs and missed deadlines cost an estimated **$628,000** over the roughly 3 months the data covers.
+
+| Scenario | Handoffs avoided | Saved per year | First-year net savings | New miss rate |
+|---|---|---|---|---|
+| Low | 10% | $135,000 | $75,000 | 35.8% |
+| Medium | 25% | $338,000 | $278,000 | 34.7% |
+| High | 40% | $541,000 | $481,000 | 33.6% |
+
+- **Main assumptions:** IT staff cost $45 per hour ([BLS May 2025 mean wage](https://www.bls.gov/news.release/ocwage.t01.htm) of $32.37, times 1.4 for benefits), 15 minutes lost per handoff, 1 hour of employee time lost per missed deadline, and a one-time cost of $60,000 for the fix. All of them can be changed in the Assumptions tab.
+- **What it shows:** most of the savings come from IT staff time. The miss rate improves only slightly, so fewer handoffs alone would not solve the deadline problem.
+- **Yearly figures** assume the 3-month ticket volume continues all year.
+
 ## The data
 
 - **Source:** real, anonymized incident tickets from an IT company's ServiceNow system
@@ -75,7 +91,7 @@ The cleaned data is loaded into a PostgreSQL database with four connected tables
 - [x] Clean the data and build one row per ticket
 - [x] Design the database and load the data
 - [x] Write SQL queries to find where and why tickets miss deadlines
-- [ ] Build an Excel model of what delays cost
+- [x] Build an Excel model of what delays cost
 - [ ] Build a Power BI dashboard
 - [ ] Build a model that flags tickets likely to miss their deadline
 - [ ] Write an executive summary with recommendations
