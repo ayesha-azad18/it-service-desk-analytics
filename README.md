@@ -83,6 +83,16 @@ The models learned from the oldest 75% of tickets and were tested on the newest 
 
 Both models scored an AUC of 0.78. Flagging tickets this way finds about twice as many misses as picking at random, but close to half of the flagged tickets would have met their deadline anyway. It suits deciding what to check first, not automatic decisions.
 
+## AWS pipeline
+
+A small automated pipeline built with Amazon S3 and AWS Lambda. Uploading `tickets.csv` to the bucket's `uploads/` folder triggers a Python function, [`aws/lambda_function.py`](aws/lambda_function.py), which counts missed deadlines by number of handoffs and saves [`summary.csv`](aws/summary.csv) to `results/`.
+
+![S3 trigger connected to the Lambda function, and the results folder it created](docs/aws_pipeline.png)
+
+- **Checked:** the summary matches the SQL results exactly (21.6%, 42.9%, 60.1%, and 75.0% missed for 0, 1, 2, and 3 or more handoffs).
+- **Avoiding loops:** the function writes to the same bucket it reads from, so the trigger only watches `uploads/`. Otherwise each result would set it off again.
+- **Not running now:** it was built and tested in a temporary AWS Academy sandbox, which is deleted after each session.
+
 ## The data
 
 - **Source:** real, anonymized incident tickets from an IT company's ServiceNow system
@@ -93,7 +103,7 @@ The raw data isn't stored in this repository. You can download it from the [UCI 
 
 ## Tools
 
-Python (pandas, scikit-learn) · SQL (PostgreSQL) · Excel · Power BI · Git and GitHub
+Python (pandas, scikit-learn) · SQL (PostgreSQL) · Excel · Power BI · AWS (S3, Lambda) · Git and GitHub
 
 ## Database design
 
@@ -125,6 +135,7 @@ The cleaned data is loaded into a PostgreSQL database with four connected tables
 - [x] Build an Excel model of what delays cost
 - [x] Build a Power BI dashboard
 - [x] Build a model that flags tickets likely to miss their deadline
+- [x] Build an automated summary pipeline on AWS
 - [ ] Write an executive summary with recommendations
 
 ## Data credit
