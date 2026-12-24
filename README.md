@@ -37,6 +37,8 @@ Before a ticket is resolved, 30% of its time is spent in "Awaiting User Info". T
 
 **Limitations:** these are associations, not proven causes. Harder tickets may be both reassigned more often and slower to fix. The data comes from one anonymized company, almost entirely March to May 2016, and doesn't show whether the deadline clock pauses while waiting on the user.
 
+**March 2016 was much worse than the other months:** about 60% of tickets missed, compared with 23% in April and 22% in May. The data doesn't explain why. The handoff and priority patterns appear in all three months, but March raises the overall 36.6% miss rate.
+
 All queries are in [`sql/02_analysis.sql`](sql/02_analysis.sql).
 
 ## Dashboard
@@ -65,7 +67,21 @@ Handoffs and missed deadlines cost an estimated **$628,000** over the roughly 3 
 
 - **Main assumptions:** IT staff cost $45 per hour ([BLS May 2025 mean wage](https://www.bls.gov/news.release/ocwage.t01.htm) of $32.37, times 1.4 for benefits), 15 minutes lost per handoff, 1 hour of employee time lost per missed deadline, and a one-time cost of $60,000 for the fix. All of them can be changed in the Assumptions tab.
 - **What it shows:** most of the savings come from IT staff time. The miss rate improves only slightly, so fewer handoffs alone would not solve the deadline problem.
-- **Yearly figures** assume the 3-month ticket volume continues all year.
+- **Yearly figures** assume the 3-month ticket volume and miss rate continue all year. March had an unusually high miss rate, so the cost of missed deadlines may be overstated.
+
+## Prediction model
+
+[`predict_misses.py`](predict_misses.py) estimates how likely a ticket is to miss its deadline, using only what is known when it is opened: priority, category, first team, contact type, hour, and weekday. Handoffs are left out on purpose, because they haven't happened yet at that point.
+
+The models learned from the oldest 75% of tickets and were tested on the newest 25% (6,230 tickets), where 23.0% missed.
+
+| Flagging 20% of new tickets | Really missed | Share of all misses caught |
+|---|---|---|
+| At random (expected) | 23.0% | 20% |
+| Logistic regression | 50.8% | 44.3% |
+| Random forest | 53.2% | 46.4% |
+
+Both models scored an AUC of 0.78. Flagging tickets this way finds about twice as many misses as picking at random, but close to half of the flagged tickets would have met their deadline anyway. It suits deciding what to check first, not automatic decisions.
 
 ## The data
 
@@ -77,7 +93,7 @@ The raw data isn't stored in this repository. You can download it from the [UCI 
 
 ## Tools
 
-Python (pandas) · SQL (PostgreSQL) · Excel · Power BI · Git and GitHub
+Python (pandas, scikit-learn) · SQL (PostgreSQL) · Excel · Power BI · Git and GitHub
 
 ## Database design
 
@@ -98,6 +114,7 @@ The cleaned data is loaded into a PostgreSQL database with four connected tables
 2. `python clean_data.py` turns the event log into one row per ticket
 3. Create a PostgreSQL database called `service_desk`
 4. `python load_database.py` builds the tables from `sql/01_create_tables.sql` and loads the data
+5. `python predict_misses.py` trains and tests the prediction models
 
 ## Plan
 
@@ -107,7 +124,7 @@ The cleaned data is loaded into a PostgreSQL database with four connected tables
 - [x] Write SQL queries to find where and why tickets miss deadlines
 - [x] Build an Excel model of what delays cost
 - [x] Build a Power BI dashboard
-- [ ] Build a model that flags tickets likely to miss their deadline
+- [x] Build a model that flags tickets likely to miss their deadline
 - [ ] Write an executive summary with recommendations
 
 ## Data credit
