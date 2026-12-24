@@ -1,5 +1,7 @@
 # IT Service Desk Performance & Risk Analytics
 
+**By Ayesha Azad**
+
 > **Status:** In progress
 
 ## The business question
@@ -36,6 +38,18 @@ Before a ticket is resolved, 30% of its time is spent in "Awaiting User Info". T
 **Limitations:** these are associations, not proven causes. Harder tickets may be both reassigned more often and slower to fix. The data comes from one anonymized company, almost entirely March to May 2016, and doesn't show whether the deadline clock pauses while waiting on the user.
 
 All queries are in [`sql/02_analysis.sql`](sql/02_analysis.sql).
+
+## Dashboard
+
+A two-page Power BI report, with measures written in DAX. The file is [`powerbi/service_desk_dashboard.pbix`](powerbi/service_desk_dashboard.pbix), which opens in Power BI Desktop.
+
+**Overview:** overall miss rate, and how it changes with priority and number of handoffs
+
+![Dashboard overview page](docs/dashboard_overview.png)
+
+**Teams and categories:** which teams miss most often, and which problem types cause the most missed deadlines
+
+![Dashboard teams and categories page](docs/dashboard_teams_categories.png)
 
 ## Cost model
 
@@ -92,7 +106,7 @@ The cleaned data is loaded into a PostgreSQL database with four connected tables
 - [x] Design the database and load the data
 - [x] Write SQL queries to find where and why tickets miss deadlines
 - [x] Build an Excel model of what delays cost
-- [ ] Build a Power BI dashboard
+- [x] Build a Power BI dashboard
 - [ ] Build a model that flags tickets likely to miss their deadline
 - [ ] Write an executive summary with recommendations
 
