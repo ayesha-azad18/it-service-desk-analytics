@@ -2,7 +2,9 @@
 
 **By Ayesha Azad**
 
-> **Status:** In progress
+> **Status:** Complete
+
+**Short on time?** Read the one-page [executive summary](docs/executive_summary.md).
 
 ## The business question
 
@@ -30,7 +32,7 @@ Before a ticket is resolved, 30% of its time is spent in "Awaiting User Info". T
 
 **Also worth noting:** misses are concentrated. 10 of 52 problem categories account for 72% of missed deadlines, and team miss rates range from 11% to 75% (teams with 200+ tickets).
 
-**Initial recommendations**
+**Recommendations**
 1. Route tickets to the right team at intake, to reduce handoffs
 2. Add follow-up rules and clear time limits for tickets waiting on the user
 3. Review Critical and High targets, and set up a dedicated escalation path
@@ -126,7 +128,7 @@ The cleaned data is loaded into a PostgreSQL database with four connected tables
 4. `python load_database.py` builds the tables from `sql/01_create_tables.sql` and loads the data
 5. `python predict_misses.py` trains and tests the prediction models
 
-## Plan
+## What I did
 
 - [x] Load the data and check row and ticket counts
 - [x] Clean the data and build one row per ticket
@@ -136,7 +138,7 @@ The cleaned data is loaded into a PostgreSQL database with four connected tables
 - [x] Build a Power BI dashboard
 - [x] Build a model that flags tickets likely to miss their deadline
 - [x] Build an automated summary pipeline on AWS
-- [ ] Write an executive summary with recommendations
+- [x] Write an executive summary with recommendations
 
 ## Data credit
 
